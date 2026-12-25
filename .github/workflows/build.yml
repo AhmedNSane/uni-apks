@@ -125,8 +125,9 @@ jobs:
             [[ "$apk" == *-armeabi-v7a.apk ]]
             "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$KEYSTORE_ALIAS" --ks-pass env:KEYSTORE_PASS --key-pass env:KEYSTORE_PASS "$apk"
             "$tools/apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/cert.txt"
-            grep -Fx 'Signer #1 certificate SHA-256 digest: 4f4d3e0c1c35c37dc5fb3ca5ac9250ab155be2c155ac674fb9c3d80768dc3dea' "$RUNNER_TEMP/cert.txt"
+            test "$(awk '/certificate SHA-256 digest:/ {print $NF}' "$RUNNER_TEMP/cert.txt" | sort -u)" = '4f4d3e0c1c35c37dc5fb3ca5ac9250ab155be2c155ac674fb9c3d80768dc3dea'
             libs=$(unzip -Z1 "$apk" | awk -F/ '$1=="lib" && /[.]so$/ {print $2}' | sort -u)
+            echo "Native ABIs: $libs"
             [[ -z "$libs" || "$libs" == armeabi-v7a ]]
           done
 
