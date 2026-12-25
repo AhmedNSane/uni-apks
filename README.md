@@ -24,7 +24,15 @@ Here you can download and use applications selected for this repository, which a
 See [configs/README.md](configs/README.md) for the full list of brands, apps, releases, and Obtainium import configs.
 
 > [!NOTE]
-> This fork targets **`armeabi-v7a`** (32-bit ARM). GitHub Actions checks for updates daily at 10:17 UTC.
+> This fork targets **`armeabi-v7a`** (32-bit ARM). GitHub Actions checks for patch releases every six hours.
+
+## Automatic updates
+
+- [Upstream sync](https://github.com/AhmedNSane/uni-apks/actions/workflows/sync.yml) runs at 02:43 and 14:43 UTC. It merges krvstek/uni-apks main while retaining this fork’s GitHub settings, workflows, global configuration and customized README files. Conflicts elsewhere stop the sync. Check the Actions log before resolving them.
+- A build-related difference from the last published Morphe tag triggers a complete rebuild. To retry manually, use **Run workflow** and select the full rebuild option.
+- [Patch checks](https://github.com/AhmedNSane/uni-apks/actions/workflows/ci.yml) run at 00:17, 06:17, 12:17 and 18:17 UTC. Builds follow upstream patch compatibility and may use an older YouTube version.
+- A separate release job checks the APK set, signs it and verifies the certificate and ABI before publication. Upstream code can change the contents of automatically signed APKs. The signing job does not check out or run the upstream build scripts.
+- Install only from [Releases](https://github.com/AhmedNSane/uni-apks/releases). Intermediate Actions artifacts are not signed with this fork’s release key.
 
 ## Morphe for YouTube
 
