@@ -1,7 +1,7 @@
 name: CI
 on:
   schedule:
-    - cron: '17 10 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       force_build:
@@ -12,10 +12,12 @@ on:
 
 permissions:
   contents: write
-  actions: write
+
 
 jobs:
   check-versions:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     outputs:
       build_matrix: ${{ steps.get-matrix.outputs.build_matrix }}
@@ -51,12 +53,6 @@ jobs:
         if: steps.get-matrix.outputs.build_matrix == '[]'
         run: echo "::notice title=Build Skipped::No new releases detected."
 
-      - name: Clear older runs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh run list -L400 --repo "$GITHUB_REPOSITORY" --json databaseId -q '.[].databaseId' | tail -n+91 | xargs -IID gh api "repos/$GITHUB_REPOSITORY/actions/runs/ID" -X DELETE || true
-
   build:
     name: build
     needs: check-versions
@@ -69,4 +65,7 @@ jobs:
     with:
       patch_source: ${{ matrix.brand }}
       filter_changelog: ${{ inputs.force_build != true }}
-    secrets: inherit
+    secrets:
+      KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+      KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

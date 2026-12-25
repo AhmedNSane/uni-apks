@@ -1,0 +1,66 @@
+name: Sync upstream and rebuild Morphe
+on:
+  schedule:
+    - cron: '43 2,14 * * *'
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Force a full Morphe release even if already current
+        type: boolean
+        default: false
+
+concurrency: upstream-sync
+permissions:
+  contents: write
+jobs:
+  sync:
+    outputs:
+      revision: ${{ steps.check.outputs.revision }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge upstream while retaining fork settings
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -c http.https://github.com/.extraheader= fetch --no-tags https://github.com/krvstek/uni-apks.git refs/heads/main
+          upstream=$(git rev-parse FETCH_HEAD)
+          if git merge-base --is-ancestor "$upstream" HEAD; then
+            echo "Already current at $upstream"
+            exit 0
+          fi
+          git merge --no-commit --no-ff "$upstream" || test -f .git/MERGE_HEAD
+          git restore --source=HEAD --staged --worktree -- .github README.md configs/README.md configs/morphe/README.md config.toml
+          if git ls-files -u | grep .; then
+            echo "::error::Upstream merge conflict. Main was not changed."
+            exit 1
+          fi
+          git commit -m "Sync krvstek/uni-apks at $upstream"
+          git push origin HEAD:main
+      - name: Check changes since the last published Morphe release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.rebuild }}
+        run: |
+          last=$(gh release list --exclude-drafts --exclude-pre-releases -L 100 --json tagName --jq '[.[].tagName | select(endswith("-morphe"))][0] // ""')
+          if [[ "$FORCE" != true && -n "$last" ]] && git diff --quiet "refs/tags/$last" HEAD -- . ':(exclude).github' ':(exclude)**/*.md' ':(exclude)*.md' ':(exclude)configs/piko'; then
+            echo "No Morphe build changes since $last"
+          else
+            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+  rebuild:
+    needs: sync
+    if: needs.sync.outputs.revision != ''
+    uses: ./.github/workflows/build.yml
+    with:
+      patch_source: morphe
+      revision: ${{ needs.sync.outputs.revision }}
+    secrets:
+      KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+      KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
