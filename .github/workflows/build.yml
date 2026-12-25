@@ -106,13 +106,32 @@ jobs:
       - name: Build APKs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run main.py --brand "${{ inputs.patch_source }}" --target "${{ matrix.id }}" ${{ matrix.arch && format('--arch {0}', matrix.arch) || '' }}
+
+      - name: Sign and verify ARMv7 releases with the fork key
+        env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
           KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
-        run: uv run main.py --brand "${{ inputs.patch_source }}" --target "${{ matrix.id }}" ${{ matrix.arch && format('--arch {0}', matrix.arch) || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${KEYSTORE_BASE64:?}" "${KEYSTORE_PASS:?}" "${KEYSTORE_ALIAS:?}"
+          ks="$(mktemp)"
+          trap 'rm -f "$ks"' EXIT
+          printf %s "$KEYSTORE_BASE64" | base64 -d > "$ks"
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          for apk in ./build/*.apk; do
+            [[ "$apk" == *-armeabi-v7a.apk ]]
+            "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$KEYSTORE_ALIAS" --ks-pass env:KEYSTORE_PASS --key-pass env:KEYSTORE_PASS "$apk"
+            "$tools/apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/cert.txt"
+            grep -Fx 'Signer #1 certificate SHA-256 digest: 4f4d3e0c1c35c37dc5fb3ca5ac9250ab155be2c155ac674fb9c3d80768dc3dea' "$RUNNER_TEMP/cert.txt"
+            libs=$(unzip -Z1 "$apk" | awk -F/ '$1=="lib" && /[.]so$/ {print $2}' | sort -u)
+            [[ -z "$libs" || "$libs" == armeabi-v7a ]]
+          done
 
       - name: Upload APKs to draft release
-        if: always()
+
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.prepare.outputs.version }}
