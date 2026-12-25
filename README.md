@@ -1,9 +1,9 @@
 <div align="center">
 <a href="#features"><img src="https://readme-typing-svg.demolab.com/?font=Google+Sans&size=25&pause=1000&color=4500FF&center=true&vCenter=true&random=false&width=550&lines=%F0%9F%93%A6+Pre-built+APKs+from+various+patch+sources" alt="Pre-built APKs from various patch sources"></a>
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/krvstek/uni-apks/ci.yml?style=flat-square&logo=githubactions&logoColor=%23FFFFFF&label=Build%20Status&color=%234500FF)](https://github.com/krvstek/uni-apks/actions/workflows/ci.yml)   [![Python 3.14](https://img.shields.io/badge/Python-3.14+-4500FF?style=flat-square&logo=python&logoColor=%23FFFFFF)](https://www.python.org/downloads/)   [![Telegram](https://img.shields.io/badge/Telegram-Channel-4500FF?style=flat-square&logo=telegram&logoColor=%23FFFFFF)](https://t.me/uni_apks)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/AhmedNSane/uni-apks/ci.yml?style=flat-square&logo=githubactions&logoColor=%23FFFFFF&label=Build%20Status&color=%234500FF)](https://github.com/AhmedNSane/uni-apks/actions/workflows/ci.yml)   [![Python 3.14](https://img.shields.io/badge/Python-3.14+-4500FF?style=flat-square&logo=python&logoColor=%23FFFFFF)](https://www.python.org/downloads/)   [![Telegram](https://img.shields.io/badge/Telegram-Channel-4500FF?style=flat-square&logo=telegram&logoColor=%23FFFFFF)](https://t.me/uni_apks)
 <br>
-[![Downloads](https://img.shields.io/github/downloads/krvstek/uni-apks/total?style=flat-square&logo=simpleanalytics&logoColor=%23FFFFFF&label=Downloads&color=%234500FF)](https://github.com/krvstek/uni-apks/blob/main/configs/README.md)   [![Views](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Fkrvstek%2Funi-apks&label=Views&icon=eye-fill&color=%234500ff&message=&style=flat-square&tz=Europe%2FWarsaw)](https://github.com/krvstek/uni-apks/blob/main/configs/README.md)
+[![Downloads](https://img.shields.io/github/downloads/AhmedNSane/uni-apks/total?style=flat-square&logo=simpleanalytics&logoColor=%23FFFFFF&label=Downloads&color=%234500FF)](https://github.com/AhmedNSane/uni-apks/blob/main/configs/README.md)   [![Views](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Fkrvstek%2Funi-apks&label=Views&icon=eye-fill&color=%234500ff&message=&style=flat-square&tz=Europe%2FWarsaw)](https://github.com/AhmedNSane/uni-apks/blob/main/configs/README.md)
 <br>
 
 Here you can download and use applications selected for this repository, which are enhanced with many functionalities that will certainly be useful to you.
@@ -24,13 +24,20 @@ Here you can download and use applications selected for this repository, which a
 See [configs/README.md](configs/README.md) for the full list of brands, apps, releases, and Obtainium import configs.
 
 > [!NOTE]
-> Pre-built releases target **`arm64-v8a`** (64-bit ARM). If you need **`armeabi-v7a`** (32-bit ARM), you can build locally with `--arch armeabi-v7a` or set `arch` in your config (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+> This fork targets **`armeabi-v7a`** (32-bit ARM). GitHub Actions checks for updates daily at 10:17 UTC.
 
-## 🔐 Verifying Authenticity
+## Morphe for YouTube
 
-To ensure that the APK files you download are genuinely compiled by this project and haven't been tampered with, you can verify the APK's certificate fingerprint. All official releases share the following SHA-256 fingerprint:
+[Import stable YouTube into Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.morphe.android.youtube%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAhmedNSane%2Funi-apks%22%2C%22author%22%3A%22AhmedNSane%22%2C%22name%22%3A%22YouTube%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22-morphe%24%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Eyoutube-morphe-v.%2A-armeabi-v7a%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22YouTube%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22github-creds%5C%22%3A%5C%22%5C%22%2C%5C%22allowedSigningCertHashes%5C%22%3A%5C%224f4d3e0c1c35c37dc5fb3ca5ac9250ab155be2c155ac674fb9c3d80768dc3dea%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D)
+
+Open this link on Android with Obtainium installed. The configuration selects stable ARMv7 YouTube releases from this fork and checks the signing certificate on supported versions of Obtainium.
+
+## Verifying downloads
+
+GitHub Actions signs release APKs with a private key specific to this fork. Local builds using the bundled test key will have a different signature. The release certificate SHA-256 fingerprint is
+
 ```text
-1894fee4df44d1823f3666db4743566d043dd72cbc13566433c1908270a4be10
+4f4d3e0c1c35c37dc5fb3ca5ac9250ab155be2c155ac674fb9c3d80768dc3dea
 ```
 
 ## 📚 Documentation & Contributing
@@ -46,7 +53,7 @@ This project is open-source and distributed under the **GNU GPLv3** license. You
 - 📄 **Full license:** See the [LICENSE](LICENSE) file.
 - 👥 **Contributors:** See the [AUTHORS](AUTHORS) file for the full list of copyright holders.
 - 🎨 **Assets:** Base icon designs by [kazimmt](https://github.com/kazimmt). Modified for this project. See [configs/morphe/assets/README.md](configs/morphe/assets/README.md) for details.
-- 🔗 **Canonical source:** [github.com/krvstek/uni-apks](https://github.com/krvstek/uni-apks)
+- 🔗 **Canonical source:** [github.com/AhmedNSane/uni-apks](https://github.com/AhmedNSane/uni-apks)
 
 ## ⚠️ Disclaimer
 
